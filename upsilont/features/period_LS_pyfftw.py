@@ -57,7 +57,7 @@ Reference:
     bib code: 1989ApJ...338..277P
 """
 
-from numpy import *
+from numpy import zeros, arange, abs, exp, sqrt, sign
 
 try:
     import pyfftw
