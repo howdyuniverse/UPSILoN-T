@@ -125,7 +125,7 @@ class UPSILoNT:
         else:
             genesis_model_path = os.path.join(output_folder, 'state_dict.pt')
 
-        net.load_state_dict(torch.load(genesis_model_path))
+        net.load_state_dict(torch.load(genesis_model_path, map_location=self.device))
 
         '''
         # Check the number of parameters in each layer.
@@ -742,7 +742,7 @@ class UPSILoNT:
         net = Net(self.n_final)
         net.to(self.device)
         model_path = os.path.join(output_folder, 'state_dict.pt')
-        net.load_state_dict(torch.load(model_path))
+        net.load_state_dict(torch.load(model_path, map_location=self.device))
 
         le = LabelEncoder()
         le.fit(labels)
