@@ -13,8 +13,8 @@ setup(
     license='Apache v2.0',
     author='Dae-Won Kim',
     author_email='dwk@etri.re.kr',
-    install_requires=['scikit-learn==1.5.0', 'numpy>=1.17',
-                      'scipy>=1.3', 'pandas>=0.25'],
+    install_requires=['scikit-learn==1.6.1', 'numpy==2.0.2',
+                      'scipy==1.16.2', 'pandas==2.2.2'],
     keywords=['Machine Learning', 'Periodic Variable Stars', 'Time Series'],
     classifiers=[
         'Operating System :: OS Independent',
