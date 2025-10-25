@@ -49,14 +49,14 @@ class UPSILoNT:
         UPSILoNT class initializer.
 
         Args:
-            device: (optional) GPU device.
+            device: (optional) GPU device. Supported: 'cuda:0' (NVIDIA GPU), 'mps' (Apple Silicon).
             logger: (optional) Log instance.
         """
 
-        # Check CUDA (so GPU) availability.
-        if not torch.cuda.is_available():
-            raise BaseException('Cannot initialize CUDA library. '
-                          'UPSILoN-T needs GPU to run.')
+        # Check CUDA or MPS availability.
+        if not torch.cuda.is_available() and not torch.backends.mps.is_available():
+            raise BaseException('Cannot initialize CUDA or MPS. '
+                          'UPSILoN-T needs GPU (CUDA or MPS) to run.')
 
         # Set device.
         self.device = device
