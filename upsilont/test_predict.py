@@ -7,10 +7,10 @@ from upsilont.datasets import load_lc
 from upsilont import Logger
 
 
-def run():
+def run(data_path, device):
     """Test UPSILoN-T package."""
 
-    date, mag, err = load_lc()
+    date, mag, err = load_lc(data_path)
 
     index = mag < 99.999
     date = date[index]
@@ -33,7 +33,7 @@ def run():
     pd_features = pd.DataFrame(feature_list)
 
     logger.info('Predict using UPSILoN-T.')
-    ut = UPSILoNT(logger=logger)
+    ut = UPSILoNT(device=device, logger=logger)
     label, prob = ut.predict(pd_features, return_prob=True)
 
     logger.info('Predicted class: {0}'.format(label))
